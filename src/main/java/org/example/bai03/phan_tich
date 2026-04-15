@@ -1,0 +1,29 @@
+1. Input / Output
+- Input
+withdrawAmount (Long / Integer)
+Có thể gặp:
+null
+số âm (-50000)
+số không chia hết cho 10.000
+số < 50.000
+- Output
+Hợp lệ -> cho phép xử lý rút tiền
+Không hợp lệ -> trả lỗi validation (400 + message rõ ràng)
+2. Vì sao không dùng annotation có sẵn?
+Annotation	Vấn đề
+@Min(50000)	 check min nhưng  không check bội số
+@Max	không liên quan
+Không có annotation nào check "chia hết cho 10.000"
+-> BẮT BUỘC tạo Custom Annotation
+
+3. Thiết kế giải pháp
+ Kết hợp 2 lớp validate:
+Dùng annotation có sẵn:
+@NotNull
+@Min(50000)
+Custom:
+@MultipleOfTenThousand
+Tách rõ trách nhiệm:
+
+Min -> framework xử lý
+Logic đặc biệt -> custom validator
